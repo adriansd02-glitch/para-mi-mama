@@ -2,51 +2,457 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Para mi Mamá ❤️</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
         body {
+            font-family: 'Segoe UI', cursive, sans-serif;
             background: linear-gradient(135deg, #ffd9e8, #ffe6f2);
-            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* -------------------------- */
+        /* PORTADA DE INICIO OPTIMIZADA */
+        /* -------------------------- */
+        .portada-inicio {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff66b3, #ff99cc);
+            color: white;
+            z-index: 999;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 1s ease, opacity 1s ease;
+            will-change: transform, opacity;
+        }
+
+        .portada-inicio.salir {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .foto-flotante {
+            position: absolute;
+            width: min(150px, 35vw);
+            height: min(150px, 35vw);
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(255,255,255,0.4);
+            border: 3px solid #fff;
+            animation: mover 35s linear infinite;
+            opacity: 0.8;
+            will-change: transform;
+        }
+
+        @keyframes mover {
+            0% { transform: translate(5vw, 5vh) rotate(0deg); }
+            25% { transform: translate(calc(95vw - min(150px, 35vw)), 15vh) rotate(90deg); }
+            50% { transform: translate(calc(95vw - min(150px, 35vw)), calc(95vh - min(150px, 35vw))) rotate(180deg); }
+            75% { transform: translate(5vw, calc(95vh - min(150px, 35vw))) rotate(270deg); }
+            100% { transform: translate(5vw, 5vh) rotate(360deg); }
+        }
+
+        .foto1 { animation-delay: 0s; }
+        .foto2 { animation-delay: -7s; }
+        .foto3 { animation-delay: -14s; }
+        .foto4 { animation-delay: -21s; }
+        .foto5 { animation-delay: -28s; }
+
+        .texto-portada {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
             text-align: center;
-            padding: 50px 20px;
-        }
-        .contenedor {
-            background: white;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 40px;
+            z-index: 10;
+            background: rgba(0,0,0,0.25);
+            padding: 25px 20px;
             border-radius: 20px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            backdrop-filter: blur(5px);
+            animation: aparecer 1s ease-out;
         }
-        h1 {
+
+        .texto-portada h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+            animation: brillo 3s ease-in-out infinite alternate;
+        }
+
+        .texto-portada p {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .instruccion {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            animation: parpadeo 2s infinite;
+        }
+
+        /* -------------------------- */
+        /* CONTENIDO PRINCIPAL */
+        /* -------------------------- */
+        .contenido-principal {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.2s;
+            will-change: opacity, transform;
+        }
+
+        .contenido-principal.activo {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            color: #b32469;
+            margin-bottom: 40px;
+        }
+
+        .titulo-seccion h2 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 10px;
+        }
+
+        .titulo-seccion p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-style: italic;
+            opacity: 0.85;
+        }
+
+        /* -------------------------- */
+        /* CARTA INTERACTIVA */
+        /* -------------------------- */
+        .carta-contenedor {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto 50px;
+            cursor: pointer;
+        }
+
+        .carta {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            transform-style: preserve-3d;
+            transition: transform 0.7s ease;
+            will-change: transform;
+        }
+
+        .carta.cerrada {
+            transform: rotateY(0deg);
+        }
+
+        .carta.abierta {
+            transform: rotateY(180deg);
+        }
+
+        .carta-lado {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .frente {
+            background: #fff8e7;
+            border: 2px solid #e6c890;
+        }
+
+        .sello {
+            font-size: clamp(2.5rem, 7vw, 3rem);
             color: #d63384;
-            font-size: 36px;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
+            animation: latido 2s infinite alternate;
         }
-        p {
-            color: #555;
-            font-size: 18px;
-            line-height: 1.7;
+
+        .frente p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #8b5a2b;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .atras {
+            background: #fffdf5;
+            border: 2px solid #e6c890;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+            text-align: justify;
+        }
+
+        .atras h3 {
+            text-align: center;
+            color: #b32469;
+            margin-bottom: 12px;
+            font-size: clamp(1.2rem, 4vw, 1.4rem);
+        }
+
+        .atras p {
+            color: #5a3e1b;
+            font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+            line-height: 1.6;
+        }
+
+        /* -------------------------- */
+        /* GALERÍA DE FOTOS */
+        /* -------------------------- */
+        .galeria {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .galeria h3 {
+            color: #b32469;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
             margin-bottom: 25px;
         }
-        .corazon {
-            font-size: 40px;
-            color: #ff4d94;
-            animation: latido 1.5s infinite alternate;
+
+        .foto {
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            margin: 18px auto;
+            border: 3px solid #ffffff;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            will-change: transform;
         }
+
+        .foto:hover {
+            transform: scale(1.02);
+        }
+
+        /* -------------------------- */
+        /* FIRMA FINAL */
+        /* -------------------------- */
+        .firma {
+            text-align: center;
+            font-size: clamp(1.3rem, 4vw, 1.7rem);
+            color: #b32469;
+            font-weight: bold;
+            padding: 20px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            animation: latido 2s infinite alternate;
+        }
+
+        /* -------------------------- */
+        /* VENTANA DE FOTO AMPLIADA */
+        /* -------------------------- */
+        .ventana-foto {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+        }
+
+        .ventana-foto.activa {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .ventana-foto img {
+            max-width: 92%;
+            max-height: 55vh;
+            border-radius: 12px;
+            border: 4px solid white;
+            box-shadow: 0 0 25px rgba(255,255,255,0.3);
+            margin-bottom: 20px;
+        }
+
+        .mensaje-foto {
+            max-width: 600px;
+            color: white;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            line-height: 1.5;
+            text-align: center;
+            padding: 0 15px;
+            text-shadow: 0 0 8px rgba(255,255,255,0.5);
+        }
+
+        .cerrar-ventana {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: clamp(1.8rem, 5vw, 2.2rem);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .cerrar-ventana:hover {
+            transform: scale(1.1);
+        }
+
+        /* -------------------------- */
+        /* ANIMACIONES SUAVES */
+        /* -------------------------- */
+        @keyframes brillo {
+            from { text-shadow: 2px 2px 6px rgba(0,0,0,0.3); }
+            to { text-shadow: 0 0 15px rgba(255,255,255,0.7), 2px 2px 6px rgba(0,0,0,0.3); }
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+        }
+
         @keyframes latido {
             from { transform: scale(1); }
-            to { transform: scale(1.2); }
+            to { transform: scale(1.1); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translate(-50%, -35%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
         }
     </style>
 </head>
 <body>
-    <div class="contenedor">
-        <h1>Para la mejor Mamá ❤️</h1>
-        <p>Gracias por tu amor infinito, por tu paciencia y por estar siempre ahí. Eres el pilar de nuestra familia y la persona más especial del mundo. Te quiero muchísimo.</p>
-        <div class="corazon">❤️</div>
+
+    <!-- Portada de inicio -->
+    <div class="portada-inicio" id="portadaInicio" onclick="abrirPagina()">
+        <img src="mama 1.jpeg" alt="Recuerdo" class="foto-flotante foto1" loading="lazy">
+        <img src="mama 2.jpeg" alt="Recuerdo" class="foto-flotante foto2" loading="lazy">
+        <img src="mama 3.jpeg" alt="Recuerdo" class="foto-flotante foto3" loading="lazy">
+        <img src="mama 4.jpeg" alt="Recuerdo" class="foto-flotante foto4" loading="lazy">
+        <img src="mama 5.jpeg" alt="Recuerdo" class="foto-flotante foto5" loading="lazy">
+
+        <div class="texto-portada">
+            <h1>Para mi Mamá ❤️</h1>
+            <p>Un regalo lleno de amor</p>
+            <div class="instruccion">Toca para continuar</div>
+        </div>
     </div>
+
+    <!-- Contenido principal -->
+    <div class="contenido-principal" id="contenidoPrincipal">
+        <div class="titulo-seccion">
+            <h2>Para la Reina de mi Vida</h2>
+            <p>Gracias por todo lo que haces por mí</p>
+        </div>
+
+        <!-- Carta -->
+        <div class="carta-contenedor" onclick="cambiarCarta()">
+            <div class="carta cerrada" id="carta">
+                <div class="carta-lado frente">
+                    <div class="sello">💌</div>
+                    <p>Toca para abrir la carta</p>
+                </div>
+                <div class="carta-lado atras">
+                    <h3>Querida Mamá</h3>
+                    <p>
+                        Gracias por ser mi refugio seguro, mi guía y mi mayor inspiración. Gracias por cada consejo, por cada abrazo que cura todo y por ese amor incondicional que no tiene límites.
+                        <br><br>
+                        Eres la persona más valiosa que tengo. Siempre crees en mí incluso cuando yo dudo. No hay palabras suficientes para agradecerte todo lo que haces y todo lo que eres.
+                        <br><br>
+                        Te quiero con todo mi corazón, hoy y siempre. ❤️
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Galería -->
+        <div class="galeria">
+            <h3>Nuestros recuerdos 📸</h3>
+            <img src="mama 1.jpeg" alt="Recuerdo 1" class="foto" onclick="abrirFoto('mama 1.jpeg', 'Mamá, cada día a tu lado es un regalo. Gracias por enseñarme lo que es el amor verdadero. ❤️')" loading="lazy">
+            <img src="mama 2.jpeg" alt="Recuerdo 2" class="foto" onclick="abrirFoto('mama 2.jpeg', 'Tu sonrisa es la luz que ilumina mi camino. Gracias por ser tan maravillosa. ❤️')" loading="lazy">
+            <img src="mama 3.jpeg" alt="Recuerdo 3" class="foto" onclick="abrirFoto('mama 3.jpeg', 'En tus brazos siempre encuentro paz y consuelo. Eres mi refugio favorito. ❤️')" loading="lazy">
+            <img src="mama 4.jpeg" alt="Recuerdo 4" class="foto" onclick="abrirFoto('mama 4.jpeg', 'No importa cuántos años pasen, siempre serás la persona más importante de mi vida. ❤️')" loading="lazy">
+            <img src="mama 5.jpeg" alt="Recuerdo 5" class="foto" onclick="abrirFoto('mama 5.jpeg', 'Gracias por estar en cada paso, por apoyarme y por creer en mí. Te amo muchísimo. ❤️')" loading="lazy">
+        </div>
+
+        <!-- Firma final -->
+        <div class="firma">
+            Con todo mi amor, te quiere Adrián ❤️
+        </div>
+    </div>
+
+    <!-- Ventana de foto -->
+    <div class="ventana-foto" id="ventanaFoto">
+        <span class="cerrar-ventana" onclick="cerrarFoto()">&times;</span>
+        <img id="imagenGrande" src="" alt="Foto ampliada">
+        <p class="mensaje-foto" id="textoMensaje"></p>
+    </div>
+
+    <script>
+        // Transición de portada
+        function abrirPagina() {
+            const portada = document.getElementById('portadaInicio');
+            const contenido = document.getElementById('contenidoPrincipal');
+            portada.classList.add('salir');
+            setTimeout(() => contenido.classList.add('activo'), 200);
+        }
+
+        // Abrir/cerrar carta
+        function cambiarCarta() {
+            const carta = document.getElementById('carta');
+            carta.classList.toggle('cerrada');
+            carta.classList.toggle('abierta');
+        }
+
+        // Abrir foto con mensaje
+        function abrirFoto(ruta, texto) {
+            const ventana = document.getElementById('ventanaFoto');
+            document.getElementById('imagenGrande').src = ruta;
+            document.getElementById('textoMensaje').textContent = texto;
+            ventana.classList.add('activa');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Cerrar foto
+        function cerrarFoto() {
+            const ventana = document.getElementById('ventanaFoto');
+            ventana.classList.remove('activa');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar al tocar fuera
+        document.getElementById('ventanaFoto').addEventListener('click', e => {
+            if (e.target === document.getElementById('ventanaFoto')) cerrarFoto();
+        });
+    </script>
+
 </body>
 </html>
